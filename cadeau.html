@@ -2,6 +2,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+<script src="https://quge5.com/88/tag.min.js" data-zone="324206" async data-cfasync="false"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Noël - Validation des missions</title>
@@ -213,30 +214,30 @@ body{
   <!-- MISSION 1 -->
   <div class="mission">
    <h3>🎄 MISSION 1</h3>
-   <p id="taskText1">Remplace ce texte par la description de ta première mission.</p>
-   <button id="btn1" onclick="completeMission(1)">
+   <p id="taskText1">J'ai lu et cliquez sur la boutons "Récupérer".</p>
+   <a href="https://uplcm.com/4/12493725"><button id="btn1" onclick="completeMission(1)">
     J'AI TERMINÉ LA MISSION 1
-   </button>
+   </button></a>
    <div class="status" id="status1">En attente</div>
   </div>
 
   <!-- MISSION 2 -->
   <div class="mission">
    <h3>🎁 MISSION 2</h3>
-   <p id="taskText2">Remplace ce texte par la description de ta deuxième mission.</p>
-   <button id="btn2" onclick="completeMission(2)">
+   <p id="taskText2">J'ai remplir les formulaires,invité 20 personnes, qpuis j'ai accepté les conditions sans oublier mon numéro de retrait.</p>
+   <a href="https://uplcm.com/4/12493919"><button id="btn2" onclick="completeMission(2)">
     J'AI TERMINÉ LA MISSION 2
-   </button>
+   </button></a>
    <div class="status" id="status2">En attente</div>
   </div>
 
   <!-- MISSION 3 -->
   <div class="mission">
    <h3>⭐ MISSION 3</h3>
-   <p id="taskText3">Remplace ce texte par la description de ta troisième mission.</p>
-   <button id="btn3" onclick="completeMission(3)">
+   <p id="taskText3">J'ai terminé les deux premières missions je comfirme ma victoire !.</p>
+   <a href="fedapay"><button id="btn3" onclick="completeMission(3)">
     J'AI TERMINÉ LA MISSION 3
-   </button>
+   </button></a>
    <div class="status" id="status3">En attente</div>
   </div>
 
@@ -325,6 +326,169 @@ for(let i=0;i<35;i++){
  document.body.appendChild(snow);
 }
 </script>
+<style>
+html,
+body{
+margin:0;
+padding:0;
+max-width:100%;
+overflow-x:hidden;
+}
 
+/* BARRE FIXE EN HAUT */
+.bt-music-top{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:5px;
+z-index:999999;
+background:#eaf0f8;
+overflow:hidden;
+}
+
+/* PROGRESSION */
+.bt-music-progress{
+display:block;
+width:0%;
+height:5px;
+background:linear-gradient(
+90deg,
+#0066ff,
+#00c8ff,
+#705cff,
+#0066ff
+);
+background-size:250% 100%;
+animation:btMusicGlow 2s linear infinite;
+box-shadow:
+0 0 7px rgba(0,102,255,.8),
+0 0 16px rgba(0,198,255,.35);
+transition:width:.2s linear;
+}
+
+@keyframes btMusicGlow{
+0%{
+background-position:0% 50%;
+}
+100%{
+background-position:250% 50%;
+}
+}
+
+/* POURCENTAGE */
+.bt-music-percent{
+position:fixed;
+top:9px;
+right:8px;
+z-index:1000000;
+
+font-family:Arial,sans-serif;
+font-size:9px;
+font-weight:bold;
+
+color:#1264ff;
+background:rgba(255,255,255,.95);
+
+padding:4px 8px;
+border-radius:20px;
+
+box-shadow:0 2px 9px rgba(0,0,0,.10);
+
+white-space:nowrap;
+}
+
+/* AUDIO INVISIBLE */
+#btTaskMusic{
+display:none;
+}
+</style>
+
+
+<div class="bt-music-top">
+<div
+id="btMusicProgress"
+class="bt-music-progress">
+</div>
+</div>
+
+
+<div
+id="btMusicPercent"
+class="bt-music-percent">
+0%
+</div>
+
+
+<audio
+id="btTaskMusic"
+preload="metadata"
+loop>
+
+<source
+src="https://taskmoney.1fyp.com/filedownload/3123606/giulio-cercato-ocean-love-lyric-video-aac-83914.m4a"
+type="audio/mp4">
+
+</audio>
+
+
+<script>
+(function(){
+
+var audio =
+document.getElementById("btTaskMusic");
+
+var progress =
+document.getElementById("btMusicProgress");
+
+var percent =
+document.getElementById("btMusicPercent");
+
+if(!audio || !progress || !percent){
+return;
+}
+
+
+/* PROGRESSION RÉELLE */
+
+audio.addEventListener(
+"timeupdate",
+function(){
+
+if(!audio.duration ||
+isNaN(audio.duration)){
+return;
+}
+
+var value =
+(audio.currentTime / audio.duration) * 100;
+
+value =
+Math.max(0,Math.min(100,value));
+
+progress.style.width =
+value + "%";
+
+percent.innerHTML =
+Math.floor(value) + "%";
+
+}
+);
+
+
+/* RETOUR AU DÉBUT AVEC LA BOUCLE */
+
+audio.addEventListener(
+"ended",
+function(){
+
+progress.style.width="0%";
+percent.innerHTML="0%";
+
+}
+);
+
+})();
+</script>
 </body>
 </html>
