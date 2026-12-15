@@ -386,16 +386,15 @@ function confirmInvitation(){
  .scrollIntoView({behavior:"smooth"});
 }
 </script>
+
 <style>
-html,
-body{
+html,body{
 margin:0;
 padding:0;
 max-width:100%;
 overflow-x:hidden;
 }
 
-/* BARRE FIXE EN HAUT */
 .bt-music-top{
 position:fixed;
 top:0;
@@ -407,149 +406,128 @@ background:#eaf0f8;
 overflow:hidden;
 }
 
-/* PROGRESSION */
 .bt-music-progress{
 display:block;
 width:0%;
 height:5px;
 background:linear-gradient(
-90deg,
-#0066ff,
-#00c8ff,
-#705cff,
-#0066ff
+90deg,#0066ff,#00c8ff,
+#705cff,#0066ff
 );
 background-size:250% 100%;
 animation:btMusicGlow 2s linear infinite;
-box-shadow:
-0 0 7px rgba(0,102,255,.8),
+box-shadow:0 0 7px rgba(0,102,255,.8),
 0 0 16px rgba(0,198,255,.35);
 transition:width:.2s linear;
 }
 
 @keyframes btMusicGlow{
-0%{
-background-position:0% 50%;
-}
-100%{
-background-position:250% 50%;
-}
+0%{background-position:0% 50%;}
+100%{background-position:250% 50%;}
 }
 
-/* POURCENTAGE */
 .bt-music-percent{
 position:fixed;
 top:9px;
 right:8px;
 z-index:1000000;
-
 font-family:Arial,sans-serif;
 font-size:9px;
 font-weight:bold;
-
 color:#1264ff;
 background:rgba(255,255,255,.95);
-
 padding:4px 8px;
 border-radius:20px;
-
 box-shadow:0 2px 9px rgba(0,0,0,.10);
-
 white-space:nowrap;
 }
 
-/* AUDIO INVISIBLE */
 #btTaskMusic{
 display:none;
 }
 </style>
 
-
 <div class="bt-music-top">
-<div
-id="btMusicProgress"
-class="bt-music-progress">
-</div>
+<div id="btMusicProgress"
+class="bt-music-progress"></div>
 </div>
 
+<div id="btMusicPercent"
+class="bt-music-percent">0%</div>
 
-<div
-id="btMusicPercent"
-class="bt-music-percent">
-0%
-</div>
-
-
-<audio
-id="btTaskMusic"
-preload="metadata"
-loop>
-
+<audio id="btTaskMusic"
+preload="auto"
+loop
+playsinline>
 <source
 src="https://cdn.wapka.org/00hrwz/d1a3738123fdfe8eccfdaf8348c40c56/y2mate-com-les-anges-dans-nos-campagnes-gloria-in-excelc-paroles.mp3"
-type="audio/mp4">
-
+type="audio/mpeg">
 </audio>
-
 
 <script>
 (function(){
 
-var audio =
-document.getElementById("btTaskMusic");
+var audio=document.getElementById("btTaskMusic");
+var progress=document.getElementById("btMusicProgress");
+var percent=document.getElementById("btMusicPercent");
 
-var progress =
-document.getElementById("btMusicProgress");
+if(!audio || !progress || !percent)return;
 
-var percent =
-document.getElementById("btMusicPercent");
+function updateProgress(){
 
-if(!audio || !progress || !percent){
+if(!isFinite(audio.duration) || audio.duration<=0)
 return;
+
+var value=(audio.currentTime/audio.duration)*100;
+
+value=Math.max(0,Math.min(100,value));
+
+progress.style.width=value+"%";
+percent.textContent=Math.floor(value)+"%";
 }
 
+audio.addEventListener("timeupdate",updateProgress);
 
-/* PROGRESSION RÉELLE */
-
-audio.addEventListener(
-"timeupdate",
-function(){
-
-if(!audio.duration ||
-isNaN(audio.duration)){
-return;
-}
-
-var value =
-(audio.currentTime / audio.duration) * 100;
-
-value =
-Math.max(0,Math.min(100,value));
-
-progress.style.width =
-value + "%";
-
-percent.innerHTML =
-Math.floor(value) + "%";
-
-}
-);
-
-
-/* RETOUR AU DÉBUT AVEC LA BOUCLE */
-
-audio.addEventListener(
-"ended",
-function(){
-
+audio.addEventListener("ended",function(){
 progress.style.width="0%";
-percent.innerHTML="0%";
+percent.textContent="0%";
+});
 
+audio.addEventListener("loadedmetadata",updateProgress);
+
+function startMusic(){
+var playPromise=audio.play();
+
+if(playPromise !== undefined){
+playPromise.catch(function(){
+/* Le navigateur peut exiger
+une interaction utilisateur. */
+});
 }
-);
+}
+
+/* Tentative de lecture automatique */
+if(document.readyState==="loading"){
+document.addEventListener("DOMContentLoaded",startMusic);
+}else{
+startMusic();
+}
+
+/* Reprise après interaction utilisateur */
+function resumeMusic(){
+if(audio.paused){
+startMusic();
+}
+document.removeEventListener("click",resumeMusic);
+document.removeEventListener("touchstart",resumeMusic);
+document.removeEventListener("keydown",resumeMusic);
+}
+
+document.addEventListener("click",resumeMusic);
+document.addEventListener("touchstart",resumeMusic);
+document.addEventListener("keydown",resumeMusic);
 
 })();
 </script>
-
 </body>
 </html>
